@@ -241,7 +241,7 @@ res.locals.order_id = orderId;
       if (!Number.isSafeInteger(totalCents)) { fail(400, 'Checkout total is too large'); return; }
 
       const reservationResponse = await fetch(`${CATALOG_SERVICE_URL}/inventory/reserve`, {
-        method: 'POST', headers, body: JSON.stringify({ items }), signal: AbortSignal.timeout(3000),
+        method: 'POST', headers, body: JSON.stringify({ item: items }), signal: AbortSignal.timeout(3000),
       });
       if (!reservationResponse.ok) { fail(reservationResponse.status === 409 ? 409 : 502, 'Inventory reservation failed'); return; }
       const reservation = await reservationResponse.json();
